@@ -6,6 +6,12 @@ class Appliance:
 
     def energy(self):
         return self.__power * self.__hours / 1000
+    
+    def update_hours(self, new_hours):
+        if 0 <= new_hours <= 24:
+            self.__hours = new_hours
+        else:
+            raise ValueError("Hours must be between 0 and 24.")
 
     def category(self):
         return "General"
