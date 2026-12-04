@@ -1,6 +1,39 @@
+import csv
+import os
+
 from appliances import CoolingAppliance, OtherAppliance
 
 appliances = []
+def save_appliances():
+    with open("appliances.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        for appliance in appliances:
+            writer.writerow([
+                appliance.name,
+                appliance.get_power(),
+                appliance.get_hours(),
+                appliance.category()
+            ])
+
+def load_appliances():
+    if os.path.exists("appliances.csv"):
+        with open("appliances.csv", "r", newline="") as file:
+            reader = csv.reader(file)
+
+            for row in reader:
+                name = row[0]
+                power = float(row[1])
+                hours = float(row[2])
+                category = row[3]
+
+                if category == "Cooling":
+                    appliance = CoolingAppliance(name, power, hours)
+                else:
+                    appliance = OtherAppliance(name, power, hours)
+
+                appliances.append(appliance)
+load_appliances()               
 
 while True:
     print("\nHOME ENERGY MONITOR")
@@ -36,14 +69,29 @@ while True:
             appliances.append(appliance)
             print("Appliance added.")
 
-        except ValueError:
-            print("Please enter numbers.")
+        except ValueError as error:
+            print("Error:", error)
 
     elif choice == "2":
+        total_energy = 0
+
+        if not appliances:
+            print("No appliances available.")
+
         for appliance in appliances:
             energy = appliance.energy()
+            cost = energy * 6
+
             print(f"{appliance.name}: {energy:.2f} kWh")
-            print(f"Cost: Rs {energy * 6:.2f}")
+            print(f"Cost: Rs {cost:.2f}")
+
+            total_energy += energy
+
+        total_cost = total_energy * 6
+
+        print("-----------------------")
+        print(f"Total energy: {total_energy:.2f} kWh")
+        print(f"Total cost: Rs {total_cost:.2f}")
 
     elif choice == "3":
         search = input("Enter appliance name: ").strip().lower()
@@ -75,8 +123,12 @@ while True:
         else:
             print("Appliance not found.")
 
+
     elif choice == "5":
+        save_appliances()
+        print("Appliances saved successfully.")
         break
+
 
     else:
         print("Invalid choice.")

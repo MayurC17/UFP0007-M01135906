@@ -1,0 +1,61 @@
+HOME ENERGY MONITOR – TEST PLAN
+
+Test 1: Add a valid appliance
+Input: Fridge, 150W, 12 hours, Cooling
+Expected: Appliance added successfully.
+Actual: Appliance added successfully.
+Result: PASS
+
+Test 2: Add another appliance
+Input: Washing machine, 500W, 5 hours, Other
+Expected: Appliance added successfully.
+Actual: Appliance added successfully.
+Result: PASS
+
+Test 3: Negative power
+Input: -50W
+Expected: Invalid power or hours.
+Actual: Invalid power or hours.
+Result: PASS
+
+Test 4: Empty appliance name
+Input: Empty name
+Expected: Error message.
+Actual: Appliance name cannot be empty.
+Result: PASS
+
+Test 5: Hours exceeding 24
+Input: 25 hours
+Expected: Invalid power or hours.
+Actual: Invalid power or hours.
+Result: PASS
+
+Test 6: View appliances
+Input: Select option 2.
+Expected: Appliance details displayed.
+Actual: Fridge and washing machine displayed.
+Result: PASS
+
+Test 7: Search missing appliance
+Input: Microwave
+Expected: Appliance not found.
+Actual: Appliance not found.
+Result: PASS
+
+Test 8: Update invalid hours
+Input: Fridge, 30 hours
+Expected: Error message.
+Actual: Hours must be between 0 and 24.
+Result: PASS
+
+Test 9: Calculate household energy
+Input: Fridge and washing machine.
+Expected: 3.70 kWh and Rs 22.20.
+Actual: 3.70 kWh and Rs 22.20.
+Result: PASS
+
+Test 10: CSV persistence
+Input: Restart the program after saving.
+Expected: Appliances restored.
+Actual: Both appliances restored.
+Result: PASS
