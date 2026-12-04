@@ -22,17 +22,26 @@ def load_appliances():
             reader = csv.reader(file)
 
             for row in reader:
-                name = row[0]
-                power = float(row[1])
-                hours = float(row[2])
-                category = row[3]
+                try:
+                    if len(row) != 4:
+                        continue
 
-                if category == "Cooling":
-                    appliance = CoolingAppliance(name, power, hours)
-                else:
-                    appliance = OtherAppliance(name, power, hours)
+                    name = row[0]
+                    power = float(row[1])
+                    hours = float(row[2])
+                    category = row[3]
 
-                appliances.append(appliance)
+                    if category == "Cooling":
+                        appliance = CoolingAppliance(name, power, hours)
+                    elif category == "Other":
+                        appliance = OtherAppliance(name, power, hours)
+                    else:
+                        continue
+
+                    appliances.append(appliance)
+
+                except ValueError:
+                    print("Invalid CSV record skipped.")
 load_appliances()               
 
 while True:
@@ -117,6 +126,8 @@ while True:
                     hours = float(input("New hours per day: "))
                     appliance.update_hours(hours)
                     print("Appliance updated.")
+                    save_appliances()
+            
                 except ValueError as error:
                     print("Error:", error)
                 break
