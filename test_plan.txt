@@ -49,7 +49,7 @@ Actual: Hours must be between 0 and 24.
 Result: PASS
 
 Test 9: Calculate household energy
-Input: Fridge and washing machine.
+Input: Fridge (150W, 8 hours) and washing machine (500W, 5 hours).
 Expected: 3.70 kWh and Rs 22.20.
 Actual: 3.70 kWh and Rs 22.20.
 Result: PASS
