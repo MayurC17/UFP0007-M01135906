@@ -46,3 +46,32 @@ Energy consumption is calculated using:
 Energy (kWh) = Power (W) × Hours Used ÷ 1000
 
 The electricity cost is calculated using the rate configured in the program.
+## Class Structure
+
+The program uses object-oriented programming.
+
+- Appliance: Parent class containing the common appliance information and methods.
+- CoolingAppliance: Child class representing cooling appliances.
+- OtherAppliance: Child class representing other household appliances.
+
+The child classes inherit common features from Appliance and override the category() method.
+
+## Data Storage
+
+Appliance information is stored in appliances.csv.
+
+Each record contains:
+- Appliance name
+- Power rating in watts
+- Daily hours of use
+- Appliance category
+
+The program loads saved records when it starts and saves changes to the CSV file.
+
+## Input Validation
+
+The program checks user input to prevent invalid appliance information.
+
+- Appliance names cannot be empty.
+- Power ratings must be greater than zero.
+- Daily usage must be between 0 and 24 hours.
