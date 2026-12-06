@@ -15,7 +15,13 @@ def save_appliances():
                 appliance.get_hours(),
                 appliance.category()
             ])
+def calculate_total_energy(appliance_list):
+    total = 0
 
+    for appliance in appliance_list:
+        total += appliance.energy()
+
+    return total
 def load_appliances():
     if os.path.exists("appliances.csv"):
         with open("appliances.csv", "r", newline="") as file:
@@ -82,7 +88,6 @@ while True:
             print("Error:", error)
 
     elif choice == "2":
-        total_energy = 0
 
         if not appliances:
             print("No appliances available.")
@@ -94,13 +99,13 @@ while True:
             print(f"{appliance.name}: {energy:.2f} kWh")
             print(f"Cost: Rs {cost:.2f}")
 
-            total_energy += energy
-
+        total_energy = calculate_total_energy(appliances)
         total_cost = total_energy * 6
 
         print("-----------------------")
         print(f"Total energy: {total_energy:.2f} kWh")
         print(f"Total cost: Rs {total_cost:.2f}")
+
 
     elif choice == "3":
         search = input("Enter appliance name: ").strip().lower()
