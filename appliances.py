@@ -1,4 +1,6 @@
 class Appliance:
+    """Represent a household electrical appliance."""
+
     def __init__(self, name, power, hours):
         if not name.strip():
             raise ValueError("Appliance name cannot be empty.")
@@ -33,10 +35,13 @@ class Appliance:
 
 
 class CoolingAppliance(Appliance):
+    """Represent a cooling appliance.""" 
+
     def category(self):
         return "Cooling"
 
 
 class OtherAppliance(Appliance):
+    """Represent other household appliances."""
     def category(self):
         return "Other"
